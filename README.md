@@ -1,5 +1,5 @@
 # Multi Robot Formation Control
-This repo is part of ME 570 Final Project repo. The purpose is to keep track of my own progress and document changes that is easy to follow for educational purpose. This is a version adapted from bearing_formation_control but adds multi agent capability.
+Multi Agent formation control adapted from [this Paper](https://ieeexplore.ieee.org/document/7798527). This is a version adapted from bearing_formation_control (part of ME570 at BU Fall 2024) but adds multi agent capability.
 
 ## Tutorials
 The tutorials used to create this package are listed below
@@ -11,8 +11,7 @@ The following tutorial comes with a directory that includes all the files used f
 
 ## required installations
 -  ros-humble-gazebo-ros-pkgs
--  ros-humble-xacro (I think)
--  there was one more but I forgot
+-  ros-humble-xacro
 
 ## How to use it
 mkdir somewhere (ex. ros2_ws). I think the root is usually the place.

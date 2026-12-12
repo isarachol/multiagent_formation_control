@@ -7,28 +7,26 @@ import numpy as np
 from numpy import sin, cos, tan, arctan2, pi, deg2rad
 
 
-# HYPER PARAMETERS
+# CONSTANTS
 # kinematics
 TIME_STEP = 1
 LIN_SPEED = 1
 ANG_SPEED = 1
 
-# control tuning parameters from paper
+# CONTROL TUNING PARAMS
 ALPHA_B = 1
 ALPHA_D = 1
 
-NUM_BOTS = 3  # Defines the number of robots in the formation
+# SIM PARAMS
+NUM_BOTS = 3
 PID_P = 5
 BOT_NAMES = np.empty(NUM_BOTS, dtype=object)
 for i in range(NUM_BOTS):
-    BOT_NAMES[i] = f"Robot {i}"
+    BOT_NAMES[i] = f"robot_{i}"
 
-ROBOT_FOV = 2 * pi  # Parameter for the camera FOV
-
-TIME_STEP_1 = 0.1  # For simulation purposes
-LIN_SPEED_1 = 0.75  # Linear speed of the robot
-ANG_SPEED_1 = 0.1  # Angular speed of the robot
-
+ROBOT_FOV = 2 * pi
+X_MAX, X_MIN = 10, 10
+Y_MAX, Y_MIN = 10, 10
 
 class BearingControl:
     """
@@ -273,11 +271,10 @@ class TwoDimensionEnvi:
 
         # Initialize robots' locations
         if x_init is None:
-            x_init = (
-                np.random.rand(2, robot_num) * 10 - np.random.rand(2, robot_num) * 10
-            )  # randomize start locations
+            x_init = np.vstack((np.random.rand(1, robot_num) * (X_MAX - X_MIN) + X_MIN,
+                                np.random.rand(1, robot_num) * (Y_MAX - Y_MIN) + Y_MIN))  # randomize start locations
         self.x = x_init
-        self.x_prev = self.x + 10
+        self.x_prev = self.x + 10 # why +10?
 
         # get neighbors from x --> could be a function but for future
         neighbors = np.zeros((robot_num, 2, robot_num))
@@ -699,142 +696,4 @@ def run_sim(moving_bots, verbose=False):
 if __name__ == "__main__":
     verbose = True
 
-    # Config 1
-    target_angles = deg2rad(
-        np.array([[-1.0, 0.0, 45.0], [180.0, -1.0, 135.0], [225.0, 315.0, -1.0]])
-    )
-
-    # Success one bot
-    init_sim()
-    bot_x_coords[0] = -7
-    bot_y_coords[0] = -3
-    bot_x_coords[1] = 5
-    bot_y_coords[1] = 5
-    bot_x_coords[2] = 0
-    bot_y_coords[2] = 10
-    run_sim([0], verbose)
-
-    # Failure one bot
-    init_sim()
-    bot_x_coords[0] = 10
-    bot_y_coords[0] = 10
-    bot_x_coords[1] = 5
-    bot_y_coords[1] = 5
-    bot_x_coords[2] = 0
-    bot_y_coords[2] = 10
-    run_sim([0], verbose)
-
-    # Success two bots
-    init_sim()
-    bot_x_coords[0] = -7
-    bot_y_coords[0] = 3
-    bot_x_coords[1] = 7
-    bot_y_coords[1] = 7
-    bot_x_coords[2] = 0
-    bot_y_coords[2] = 10
-    run_sim([0, 1], verbose)
-
-    # Failure two bots
-    init_sim()
-    bot_x_coords[0] = 7
-    bot_y_coords[0] = 7
-    bot_x_coords[1] = -7
-    bot_y_coords[1] = 3
-    bot_x_coords[2] = 0
-    bot_y_coords[2] = 10
-    run_sim([0, 1], verbose)
-
-    # Success three bots
-    init_sim()
-    bot_x_coords[0] = -7
-    bot_y_coords[0] = 3
-    bot_x_coords[1] = 7
-    bot_y_coords[1] = 7
-    bot_x_coords[2] = -2
-    bot_y_coords[2] = 12
-    run_sim([0, 1, 2], verbose)
-
-    # Failure three bots
-    init_sim()
-    bot_x_coords[0] = 7
-    bot_y_coords[0] = 7
-    bot_x_coords[1] = -7
-    bot_y_coords[1] = 3
-    bot_x_coords[2] = -2
-    bot_y_coords[2] = -1
-    run_sim([0, 1, 2], verbose)
-
-    # Config 2
-    target_angles = deg2rad(
-        np.array(
-            [
-                [-1.0, 344.0546, 11.3099],
-                [164.0546, -1.0, 53.1301],
-                [191.3099, 233.1301, -1.0],
-            ]
-        )
-    )
-
-    # Success one bot
-    init_sim()
-    bot_x_coords[0] = -2
-    bot_y_coords[0] = 5
-    bot_x_coords[1] = 2
-    bot_y_coords[1] = 2
-    bot_x_coords[2] = 5
-    bot_y_coords[2] = 6
-    run_sim([0], verbose)
-
-    # Failure one bot
-    init_sim()
-    bot_x_coords[0] = 6
-    bot_y_coords[0] = 3
-    bot_x_coords[1] = 2
-    bot_y_coords[1] = 2
-    bot_x_coords[2] = 5
-    bot_y_coords[2] = 6
-    run_sim([0], verbose)
-
-    # Success two bots
-    init_sim()
-    bot_x_coords[0] = -4
-    bot_y_coords[0] = 3
-    bot_x_coords[1] = 3
-    bot_y_coords[1] = 1
-    bot_x_coords[2] = 5
-    bot_y_coords[2] = 6
-    run_sim([0, 1], verbose)
-
-    # Failure two bots
-    init_sim()
-    bot_x_coords[0] = 0
-    bot_y_coords[0] = -2
-    bot_x_coords[1] = -5
-    bot_y_coords[1] = 2
-    bot_x_coords[2] = 5
-    bot_y_coords[2] = 6
-    run_sim([0, 1], verbose)
-
-    # Success three bots
-    init_sim()
-    bot_x_coords[0] = -8
-    bot_y_coords[0] = 5.5
-    bot_x_coords[1] = 6
-    bot_y_coords[1] = 3
-    bot_x_coords[2] = 7
-    bot_y_coords[2] = 8
-    run_sim([0, 1, 2], verbose)
-
-    # Failure three bots
-    init_sim()
-    bot_x_coords[0] = 7
-    bot_y_coords[0] = 4
-    bot_x_coords[1] = -4
-    bot_y_coords[1] = 6
-    bot_x_coords[2] = 0
-    bot_y_coords[2] = 4
-    run_sim([0, 1, 2], verbose)
-
-    recreate_plots()
-
-    plt.show()
+    test_formation_control()
