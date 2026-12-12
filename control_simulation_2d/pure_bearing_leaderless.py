@@ -20,6 +20,9 @@ ALPHA_B = 1
 # SIM PARAMS
 STEP_SIZE = 0.3
 SIM_TIME = 0.05
+MAX_ITER = 2000
+THRES = 0.001
+
 DIM = 2
 NUM_BOTS = 3
 BOT_NAMES = np.empty(NUM_BOTS, dtype=object)
@@ -65,7 +68,7 @@ class BearingControl:
             grad_all[[neighbor], :] = - self.alpha_b * self.get_gradient(b_ij, bg_ij)
 
         if self.target_num > 1:
-            u = np.sum(grad_all, axis=0)
+            u = np.sum(grad_all, axis=0) # Bug fixed from me570
         else:
             u = grad_all[0, :]
         return u
@@ -80,7 +83,7 @@ class Robot:
     """
 
     def __init__(
-        self, id, x_init, yaw, fov, bg_all, color, controller=Controller.BEARING_LEADERLESS, converge_thres=0.001
+        self, id, x_init, yaw, fov, bg_all, color, controller=Controller.BEARING_LEADERLESS, converge_thres=THRES, plotter=plt
     ):
         self.id = id
         self.x = x_init
@@ -91,6 +94,7 @@ class Robot:
         self.dim = DIM
         self.color = color
         self.converge_thres = converge_thres
+        self.plotter = plotter
 
         match controller:
             case Controller.BEARING_LEADERLESS:
@@ -107,24 +111,34 @@ class Robot:
     def sense_bearing(self, b_all):
         self.b_all = b_all
 
+    def turn(self, u):
+        self.yaw = np.arctan2(u[1], u[0])
+
     def move(self, step_size):
         """
         cmd_vel = np.array([[vx],[vy]])
         """
         self.x_prev = self.x
         control = self.controller.get_control(self.b_all, self.bg_all)
-        self.x = self.x + step_size * control        
+        self.turn(control)
+        self.x = self.x + step_size * control  
+
+        return self.x
 
     def is_converged(self):
         if np.mean((self.b_all - self.bg_all) ** 2) < self.converge_thres: # MSE
             return True
         return False
 
-    def show(self):
-        plt.plot(
+    def show(self, marker=None, ms=6):
+        if marker is None:
+            marker = (3, 0, np.rad2deg(self.yaw - pi / 2))
+
+        self.plotter.plot(
             self.x[0, 0],
             self.x[0, 1],
-            marker=(3, 0, np.rad2deg(self.yaw - pi / 2)),
+            marker=marker,
+            ms=ms,
             color=self.color,
         )
         
@@ -145,11 +159,13 @@ class Simulation2D:
         if x_init is None:
             x_init = self.init_rand_robots()
         self.x = x_init
+        self.x_all = x_init
 
         # Set up goals
         if bg_all is None:
             bg_all = self.rand_bearing_goals()
-        self.b_all = bg_all + 10
+        self.bg_all = bg_all
+        self.b_all = np.zeros(bg_all.shape)
 
         color = ['b', 'g', 'r', 'c', 'm', 'y', 'k', 'w']
         self.robots = []
@@ -180,7 +196,7 @@ class Simulation2D:
     def rand_bearing_goals(self):
 
         rng = np.random.default_rng()
-        xg = rng.uniform(-5, 5, size=(self.robot_num, DIM))
+        xg = rng.uniform(-5, 5, size=(self.robot_num, DIM)) # Bug fixed
         bearings = np.zeros((self.robot_num, self.robot_num - 1, DIM))
 
         for agent in range(self.robot_num):
@@ -207,63 +223,74 @@ class Simulation2D:
             self.robots[agent].sense_bearing(self.b_all[agent, :, :])
 
     def run(self, show_plot=False):
+        if show_plot:
+            self.init_plot()
+
+        for r in range(MAX_ITER):
+            self.update_bearings()
+            for r in range(self.robot_num):
+                if r == 0:
+                    x_new = self.robots[r].move(self.step_size)
+                else:
+                    x_new = np.vstack([x_new, self.robots[r].move(self.step_size)])
+            self.x = x_new
+            self.x_all = np.dstack([self.x_all, x_new]) # Keep historian
+                
+            if show_plot:
+                self.plot()
+                plt.pause(SIM_TIME * self.step_size)
+
+            self.steps += 1
+
+            # Check if converged
+            if all(robot.is_converged() for robot in self.robots):
+                self.succeed = True
+                print(f"Done in {self.steps} steps")
+                break
 
         if show_plot:
+            self.end_plot()
+            
+
+    def init_plot(self):
             plt.ion()
-            fig, ax = plt.subplots(figsize=(8, 8))  # 10, 8 for recreate_plot 5
+            _, ax = plt.subplots(figsize=(10, 10))
             ax.set_xlabel("X-axis", fontsize=12)
             ax.set_ylabel("Y-axis", fontsize=12)
             ax.margins(0.1) 
             ax.grid(True, linestyle="--", alpha=0.7)
             ax.axhline(0, color="black", linewidth=0.5)
             ax.axvline(0, color="black", linewidth=0.5)
+            ax.set_aspect("equal")
+    
+    def plot(self):
+        for r in range(self.robot_num):
+            self.robots[r].show()
 
-            for r in range(self.robot_num):
-                self.robots[r].show()
+    def end_plot(self, ms=15):
+        for r in range(self.robot_num):
+            self.robots[r].show('*', ms)
+        self.draw_shape()
+        self.draw_bg()
+        plt.ioff()
+        plt.show()
 
-        while True:
-            self.update_bearings()
-            for r in range(self.robot_num):
-                self.robots[r].move(self.step_size)
-                
-                if show_plot:
-                    self.robots[r].show()
+    def draw_shape(self):
+        for agent in range(self.robot_num):
+            neighbor = agent + 1
+            if agent == self.robot_num - 1:
+                neighbor = 0
+            plt.plot([self.x[agent, 0], self.x[neighbor, 0]], 
+                     [self.x[agent, 1], self.x[neighbor, 1]], 
+                     "#FFD343", "--", lw=1.5)
 
-            if show_plot:
-                plt.pause(SIM_TIME * self.step_size)
-            self.steps += 1
-
-            if all(robot.is_converged() for robot in self.robots):  # sum of all distance changes
-                self.succeed = True
-                break
-            elif self.steps > 2000:  # if run for too long, probably diverges
-                break
-
-        if show_plot:
-            for i in range(self.robot_num):
-                plt.plot(
-                    self.robots[i].x[0, 0],
-                    self.robots[i].x[0, 1],
-                    marker="*",
-                    ms=10,
-                    mec="#FFDB58",
-                    mfc="#FFDB58",
-                )
-            plt.ioff()
-            plt.show()
-
-def init_plot():
-    """
-    Initialize figure
-    """
-    fig, ax = plt.subplots(figsize=(8, 8))
-    ax.set_xlabel("X-axis", fontsize=12)
-    ax.set_ylabel("Y-axis", fontsize=12)
-    ax.margins(0.1) 
-    ax.grid(True, linestyle="--", alpha=0.7)
-    ax.axhline(0, color="black", linewidth=0.5)
-    ax.axvline(0, color="black", linewidth=0.5)
-    return fig, ax
+    def draw_bg(self):
+        for agent in range(self.robot_num):
+            for neighbor in range(self.robot_num - 1):
+                plt.quiver(self.x[agent, 0], self.x[agent, 1],
+                           self.bg_all[agent, neighbor, 0], self.bg_all[agent, neighbor, 1],
+                           angles="xy", scale_units="xy", scale=1,
+                           color="black")
 
 def automated_test(iter):
     succeed_count = 0
@@ -279,7 +306,7 @@ def automated_test(iter):
 if __name__ == "__main__":
     verbose = True
 
-    # sim = Simulation2D()
-    # sim.run(True)
+    sim = Simulation2D()
+    sim.run(True)
 
-    automated_test(1000)
+    # automated_test(1000)
