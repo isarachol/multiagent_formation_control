@@ -77,7 +77,7 @@ def generate_launch_description():
     '''
     Launch one robot in any random pose with a custom name. For now the name can only be robot_1 and robot_2.
     '''
-    package_name = 'multi_bear_form'
+    package_name = 'multiagent_formation_control'
     gazebo_params_file = os.path.join(get_package_share_directory(package_name), 'config', 'gazebo.yaml')
     gazebo = IncludeLaunchDescription(
                 PythonLaunchDescriptionSource([os.path.join(

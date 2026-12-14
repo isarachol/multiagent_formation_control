@@ -28,7 +28,7 @@
             <ros>
                 <namespace>$(arg robot_name)</namespace>
             </ros>
-            <parameters>$(find multi_bear_form)/config/$(arg robot_name)_ros2_controller.yaml</parameters>
+            <parameters>$(find multiagent_formation_control)/config/$(arg robot_name)_ros2_controller.yaml</parameters>
             <robot_param_node>/$(arg robot_name)/robot_state_publisher</robot_param_node> 
         </plugin>
     </gazebo>

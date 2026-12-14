@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-  <name>multi_bear_form</name>
+  <name>multiagent_formation_control</name>
   <version>0.0.0</version>
   <description>package for simulating multi-agent formation control using bearing only information in 2D planar space</description>
   <maintainer email="tand.isara2001@gmail.com">tand</maintainer>
@@ -10,6 +10,7 @@
   <exec_depend>rclpy</exec_depend>
   <exec_depend>turtlesim</exec_depend>
   <exec_depend>ros2launch</exec_depend>
+  <exec_depend>python3-lxml</exec_depend>
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>

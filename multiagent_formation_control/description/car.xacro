@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:include filename="utils.urdf.xacro" />
+    <xacro:include filename="properties.urdf.xacro" />
+        
+    <link name="$(arg robot_name)_base_link">
+    </link>
+
+    <joint name="$(arg robot_name)_base_footprint_joint" type="fixed">
+        <parent link="$(arg robot_name)_base_link"/>
+        <child link="$(arg robot_name)_base_footprint"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+
+    <link name="$(arg robot_name)_base_footprint">
+    </link>
+
+    <joint name="$(arg robot_name)_chassis_joint" type="fixed">
+        <origin xyz="0 0 ${wheel_radius+chassis_height/2}" />
+        <parent link="$(arg robot_name)_base_link"/>
+        <child link="$(arg robot_name)_chassis"/>
+    </joint>
+        
+    <link name="$(arg robot_name)_chassis">
+        <visual>
+            <geometry>
+                <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+            </geometry>
+            <material name="white"/>
+        </visual>
+        <collision>
+            <geometry>
+                <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="${chassis_mass}"/>
+            <xacro:box_inertia m="${chassis_mass}" x="${chassis_length}" y="${chassis_width}" z="${chassis_height}" />
+        </inertial>
+    </link>
+
+    <gazebo reference="$(arg robot_name)_chassis">
+        <material>Gazebo/White</material>
+    </gazebo>
+
+    <xacro:wheel prefix="$(arg robot_name)_left_front" xyz="0.1 ${(chassis_width+wheel_length)/2} ${-wheel_radius}" />
+    <xacro:wheel prefix="$(arg robot_name)_right_front" xyz="0.1 -${(chassis_width+wheel_length)/2} ${-wheel_radius}" />
+    <xacro:wheel prefix="(arg robot_name)_left_back" xyz="-0.1 ${(chassis_width+wheel_length)/2} ${-wheel_radius}" />
+    <xacro:wheel prefix="(arg robot_name)_right_back" xyz="-0.1 ${-(chassis_width+wheel_length)/2} ${-wheel_radius}" />
+
+</robot>

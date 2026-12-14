@@ -1,8 +1,8 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-    <xacro:property name="marker_radius" value="0.05" />
-    <xacro:property name="marker_height" value="0.02" />
+    <xacro:include filename="properties.urdf.xacro" />
+    <xacro:include filename="utils.urdf.xacro" />
 
     <joint name="$(arg robot_name)_marker_joint" type="fixed">
         <parent link="$(arg robot_name)_chassis"/>

@@ -3,7 +3,7 @@ from glob import glob
 from setuptools import setup
 from setuptools import find_packages, setup
 
-package_name = 'multi_bear_form'
+package_name = 'multiagent_formation_control'
 
 setup(
     name=package_name,
@@ -15,7 +15,6 @@ setup(
         ('share/' + package_name, ['package.xml']),
         (os.path.join('share', package_name, 'launch'),
             glob(os.path.join('launch', '*launch.[pxy][yma]*'))),
-  	    (os.path.join('share', package_name, 'urdf'), glob('urdf/*')),
   	    (os.path.join('share', package_name, 'config'), glob('config/*')),
         (os.path.join('share', package_name, 'description'), glob('description/*')),
     ],
@@ -28,12 +27,8 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            'multi_state_publisher = bearing_formation_control.multi_state_publisher:main',
-            'x_multi_state_publisher = bearing_formation_control.x_multi_state_publisher:main',
-            'single_state_publisher = bearing_formation_control.single_state_publisher:main',
-            'spawn_turtle = bearing_formation_control.spawn_turtle:main',
-            'command_executor = bearing_formation_control.command_executor:main',
-            'logic = bearing_formation_control.logic:main',
+            'multi_state_publisher = multiagent_formation_control.multi_state_publisher:main',
+            'single_state_publisher = multiagent_formation_control.single_state_publisher:main',
         ],
     },
 )
