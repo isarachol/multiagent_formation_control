@@ -4,13 +4,13 @@
     <xacro:include filename="properties.urdf.xacro" />
     <xacro:include filename="utils.urdf.xacro" />
 
-    <joint name="$(arg robot_name)_marker_joint" type="fixed">
-        <parent link="$(arg robot_name)_chassis"/>
-        <child link="$(arg robot_name)_marker"/>
+    <joint name="$(arg namespace)_marker_joint" type="fixed">
+        <parent link="$(arg namespace)_chassis"/>
+        <child link="$(arg namespace)_marker"/>
         <origin xyz="0 0 ${(chassis_height + marker_height)/2}" rpy="0 0 0"/>
     </joint>
 
-    <link name="$(arg robot_name)_marker">
+    <link name="$(arg namespace)_marker">
         <visual>
             <geometry>
                 <cylinder radius="${lens_radius}" length="${marker_height}"/>
@@ -35,7 +35,7 @@
         </inertial>
     </link>
 
-    <gazebo reference="$(arg robot_name)_marker">
+    <gazebo reference="$(arg namespace)_marker">
         <material>Gazebo/Yellow</material>
     </gazebo>
 

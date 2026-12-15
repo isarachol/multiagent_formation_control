@@ -4,13 +4,13 @@
     <xacro:include filename="properties.urdf.xacro" />
     <xacro:include filename="utils.urdf.xacro" />
     
-    <joint name="$(arg robot_name)_camera_joint" type="fixed">
-        <parent link="$(arg robot_name)_chassis"/>
-        <child link="$(arg robot_name)_camera"/>
+    <joint name="$(arg namespace)_camera_joint" type="fixed">
+        <parent link="$(arg namespace)_chassis"/>
+        <child link="$(arg namespace)_camera"/>
         <origin xyz="${(chassis_length+cam_thickness)/2} 0 ${(chassis_height-cam_height)/2}" rpy="0 0 0"/> <!-- ${(chassis_height+cam_height)/2} -->
     </joint>
 
-    <link name="$(arg robot_name)_camera">
+    <link name="$(arg namespace)_camera">
         <visual>
             <geometry>
                 <box size="${cam_thickness} ${cam_width} ${cam_height}"/>
@@ -25,18 +25,18 @@
         </visual>
     </link>
 
-    <joint name="$(arg robot_name)_camera_optical_joint" type="fixed">
-        <parent link="$(arg robot_name)_camera"/>
-        <child link="$(arg robot_name)_camera_optical"/>
+    <joint name="$(arg namespace)_camera_optical_joint" type="fixed">
+        <parent link="$(arg namespace)_camera"/>
+        <child link="$(arg namespace)_camera_optical"/>
         <origin xyz="0 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
     </joint>
 
-    <link name="$(arg robot_name)_camera_optical"></link>
+    <link name="$(arg namespace)_camera_optical"></link>
 
-    <gazebo reference="$(arg robot_name)_camera">
+    <gazebo reference="$(arg namespace)_camera">
         <material>Gazebo/Green</material>
 
-        <sensor name="$(arg robot_name)_camera" type="camera">
+        <sensor name="$(arg namespace)_camera" type="camera">
             <pose> 0 0 0 0 0 0 </pose>
             <visualize>true</visualize>
             <update_rate>10</update_rate>
@@ -54,9 +54,9 @@
             </camera>
             <plugin name="camera_controller" filename="libgazebo_ros_camera.so">
                 <ros>
-                    <namespace>$(arg robot_name)</namespace>
+                    <namespace>$(arg namespace)</namespace>
                 </ros>
-                <frame_name>$(arg robot_name)_camera_optical</frame_name> <!-- due to different standards in ros and gazebo -->
+                <frame_name>$(arg namespace)_camera_optical</frame_name> <!-- due to different standards in ros and gazebo -->
             </plugin>
         </sensor>
     </gazebo>

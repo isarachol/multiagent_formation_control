@@ -2,11 +2,11 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
     
     <gazebo>
-        <plugin name="$(arg robot_name)_diff_drive" filename="libgazebo_ros_diff_drive.so">
+        <plugin name="$(arg namespace)_diff_drive" filename="libgazebo_ros_diff_drive.so">
 
             <!-- Wheel information -->
-            <left_joint>$(arg robot_name)_left_front_wheel_joint</left_joint>
-            <right_joint>$(arg robot_name)_right_front_wheel_joint</right_joint>
+            <left_joint>$(arg namespace)_left_front_wheel_joint</left_joint>
+            <right_joint>$(arg namespace)_right_front_wheel_joint</right_joint>
             <wheel_separation>0.22</wheel_separation>
             <wheel_diameter>0.07</wheel_diameter>
 
@@ -16,7 +16,7 @@
 
             <!-- Outputs -->
             <odometry_frame>odom</odometry_frame>
-            <robot_base_frame>$(arg robot_name)_base_link</robot_base_frame>
+            <robot_base_frame>$(arg namespace)_base_link</robot_base_frame>
 
             <publish_odom>true</publish_odom>
             <publish_odom_tf>true</publish_odom_tf>
@@ -24,7 +24,7 @@
 
         </plugin>
 
-        <plugin name="$(arg robot_name)_gazebo_ros_joint_state_publisher" 
+        <plugin name="$(arg namespace)_gazebo_ros_joint_state_publisher" 
         filename="libgazebo_ros_joint_state_publisher.so">
 
         </plugin>
