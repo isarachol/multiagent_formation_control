@@ -1,13 +1,13 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-    <joint name="$(arg namespace)_laser_joint" type="fixed">
+    <joint name="${lidar_name}_joint" type="fixed">
         <parent link="$(arg namespace)_chassis"/>
-        <child link="$(arg namespace)_laser_frame"/>
+        <child link="${lidar_name}_frame"/>
         <origin xyz="0.07 0 ${(chassis_height + wheel_length)/2}" rpy="0 0 0"/>
     </joint>
 
-    <link name="$(arg namespace)_laser_frame">
+    <link name="${lidar_name}_frame">
         <visual>
             <geometry>
             <cylinder length="${wheel_length}" radius="${wheel_radius}"/>
@@ -25,10 +25,10 @@
         </inertial>
     </link>
 
-    <gazebo reference="$(arg namespace)_laser_frame">
+    <gazebo reference="${lidar_name}_frame">
         <material>Gazebo/Red</material>
 
-        <sensor name="$(arg namespace)_laser" type="ray">
+        <sensor name="${lidar_name}" type="ray">
             <pose> 0 0 0 0 0 0 </pose>
             <visualize>true</visualize>
             <update_rate>10</update_rate>
@@ -45,12 +45,12 @@
                     <max>12</max>
                 </range>
             </ray>
-            <plugin name="$(arg namespace)_laser_controller" filename="libgazebo_ros_ray_sensor.so">
+            <plugin name="${lidar_name}_controller" filename="libgazebo_ros_ray_sensor.so">
                 <ros>
                     <argument>~/out:=scan</argument>
                 </ros>
                 <output_type>sensor_msgs/LaserScan</output_type>
-                <frame_name>$(arg namespace)_laser_frame</frame_name>
+                <frame_name>${lidar_name}_frame</frame_name>
             </plugin>
         </sensor>
     </gazebo>

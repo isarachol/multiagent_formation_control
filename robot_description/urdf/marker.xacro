@@ -1,13 +1,13 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-    <joint name="$(arg namespace)_marker_joint" type="fixed">
-        <parent link="$(arg namespace)_chassis"/>
-        <child link="$(arg namespace)_marker"/>
+    <joint name="${marker_name}_joint" type="fixed">
+        <parent link="${chassis_name}"/>
+        <child link="${marker_name}"/>
         <origin xyz="0 0 ${(chassis_height + marker_height)/2}" rpy="0 0 0"/>
     </joint>
 
-    <link name="$(arg namespace)_marker">
+    <link name="${marker_name}">
         <visual>
             <geometry>
                 <cylinder radius="${lens_radius}" length="${marker_height}"/>
@@ -32,7 +32,7 @@
         </inertial>
     </link>
 
-    <gazebo reference="$(arg namespace)_marker">
+    <gazebo reference="${marker_name}">
         <material>Gazebo/Yellow</material>
     </gazebo>
 

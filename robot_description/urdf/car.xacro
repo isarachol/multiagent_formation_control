@@ -3,16 +3,16 @@
         
     <!-- CHASSIS MACRO -->
     <xacro:macro name="chassis">
-        <link name="$(arg namespace)_base_link">
+        <link name="${base_link_name}">
         </link>
 
-        <joint name="$(arg namespace)_chassis_joint" type="fixed">
+        <joint name="${chassis_name}_joint" type="fixed">
             <origin xyz="0 0 ${wheel_radius+chassis_height/2}" />
-            <parent link="$(arg namespace)_base_link"/>
-            <child link="$(arg namespace)_chassis"/>
+            <parent link="${base_link_name}"/>
+            <child link="${chassis_name}"/>
         </joint>
             
-        <link name="$(arg namespace)_chassis">
+        <link name="${chassis_name}">
             <visual>
                 <geometry>
                     <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
@@ -30,26 +30,26 @@
             </inertial>
         </link>
 
-        <gazebo reference="$(arg namespace)_chassis">
+        <gazebo reference="${chassis_name}">
             <material>Gazebo/White</material>
         </gazebo>
     </xacro:macro>
 
     <!-- WHEEL MACRO -->
-    <xacro:macro name="wheel" params="prefix xyz">
+    <xacro:macro name="wheel" params="wheel_name xyz">
 
-        <gazebo reference="${prefix}_wheel">
+        <gazebo reference="${wheel_name}">
             <material>Gazebo/Black</material>
         </gazebo>
 		
-		<joint name="${prefix}_wheel_joint" type="continuous">
+		<joint name="${wheel_name}_joint" type="continuous">
 			<axis xyz="0 0 1"/>
-            <parent link="$(arg namespace)_chassis"/>
-            <child link="${prefix}_wheel"/>
+            <parent link="${chassis_name}"/>
+            <child link="${wheel_name}"/>
             <origin rpy="${-pi/2} 0 0" xyz="${xyz}"/>
 		</joint>
 
-		<link name="${prefix}_wheel">
+		<link name="${wheel_name}">
 			<collision>
 				<origin xyz="0 0 0" rpy="0 0 0" />
 				<geometry>

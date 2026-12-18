@@ -28,9 +28,10 @@ def generate_launch_description():
         package="robot_state_publisher",
         executable="robot_state_publisher",
         name="robot_state_publisher_node",
-        # namespace=namespace,
+        namespace=namespace,
         output="screen",
-        parameters=[{"robot_description": robot_description}],
+        parameters=[{"robot_description": robot_description,
+                     "frame_prefix": [namespace, "/"]}],
     )
 
     rviz_config = PathJoinSubstitution(

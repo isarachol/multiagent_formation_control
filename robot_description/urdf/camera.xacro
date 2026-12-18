@@ -2,13 +2,13 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
     
-    <joint name="$(arg namespace)_camera_joint" type="fixed">
-        <parent link="$(arg namespace)_chassis"/>
-        <child link="$(arg namespace)_camera"/>
+    <joint name="${camera_name}_joint" type="fixed">
+        <parent link="${chassis_name}"/>
+        <child link="${camera_name}"/>
         <origin xyz="${(chassis_length+cam_thickness)/2} 0 ${(chassis_height-cam_height)/2}" rpy="0 0 0"/> <!-- ${(chassis_height+cam_height)/2} -->
     </joint>
 
-    <link name="$(arg namespace)_camera">
+    <link name="${camera_name}">
         <visual>
             <geometry>
                 <box size="${cam_thickness} ${cam_width} ${cam_height}"/>
@@ -23,18 +23,18 @@
         </visual>
     </link>
 
-    <joint name="$(arg namespace)_camera_optical_joint" type="fixed">
-        <parent link="$(arg namespace)_camera"/>
-        <child link="$(arg namespace)_camera_optical"/>
+    <joint name="${camera_name}_optical_joint" type="fixed">
+        <parent link="${camera_name}"/>
+        <child link="${camera_name}_optical"/>
         <origin xyz="0 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
     </joint>
 
-    <link name="$(arg namespace)_camera_optical"></link>
+    <link name="${camera_name}_optical"></link>
 
-    <gazebo reference="$(arg namespace)_camera">
+    <gazebo reference="${camera_name}">
         <material>Gazebo/Green</material>
 
-        <sensor name="$(arg namespace)_camera" type="camera">
+        <sensor name="${camera_name}" type="camera">
             <pose> 0 0 0 0 0 0 </pose>
             <visualize>true</visualize>
             <update_rate>10</update_rate>
@@ -54,7 +54,7 @@
                 <ros>
                     <namespace>$(arg namespace)</namespace>
                 </ros>
-                <frame_name>$(arg namespace)_camera_optical</frame_name> <!-- due to different standards in ros and gazebo -->
+                <frame_name>${camera_name}_optical</frame_name> <!-- due to different standards in ros and gazebo -->
             </plugin>
         </sensor>
     </gazebo>

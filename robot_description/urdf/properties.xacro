@@ -1,6 +1,20 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
+    <!-- Links Names -->
+    <xacro:property name="base_link_name" value="base_link" />
+    <xacro:property name="chassis_name" value="chassis" />
+    <xacro:property name="lf_wheel_name" value="left_front_wheel" />
+    <xacro:property name="lb_wheel_name" value="left_back_wheel" />
+    <xacro:property name="rf_wheel_name" value="right_front_wheel" />
+    <xacro:property name="rb_wheel_name" value="right_back_wheel" />
+    <xacro:property name="marker_name" value="marker" />
+    <xacro:property name="camera_name" value="camera" />
+    <xacro:property name="lidar_name" value="lidar" />
+
+    
+
+    <!-- Dimensions -->
     <xacro:property name="wheel_radius" value="0.035" />
     <xacro:property name="wheel_length" value="0.02" />
     <xacro:property name="wheel_mass" value="0.1" />

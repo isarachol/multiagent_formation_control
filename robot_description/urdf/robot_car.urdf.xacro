@@ -8,14 +8,14 @@
     <!-- Include Macros -->
     <xacro:include filename="properties.xacro" />
     <xacro:include filename="utils.xacro" />
-    <xacro:include filename="car_parts.xacro" />
+    <xacro:include filename="car.xacro" />
 
     <!-- Define Robot Joints -->
     <xacro:chassis />
-    <xacro:wheel prefix="$(arg namespace)_left_front" xyz="0.1 ${(chassis_width+wheel_length)/2} ${-wheel_radius}" />
-    <xacro:wheel prefix="$(arg namespace)_right_front" xyz="0.1 -${(chassis_width+wheel_length)/2} ${-wheel_radius}" />
-    <xacro:wheel prefix="$(arg namespace)_left_back" xyz="-0.1 ${(chassis_width+wheel_length)/2} ${-wheel_radius}" />
-    <xacro:wheel prefix="$(arg namespace)_right_back" xyz="-0.1 ${-(chassis_width+wheel_length)/2} ${-wheel_radius}" />
+    <xacro:wheel wheel_name="${lf_wheel_name}" xyz="0.1 ${(chassis_width+wheel_length)/2} ${-wheel_radius}" />
+    <xacro:wheel wheel_name="${rf_wheel_name}" xyz="0.1 -${(chassis_width+wheel_length)/2} ${-wheel_radius}" />
+    <xacro:wheel wheel_name="${lb_wheel_name}" xyz="-0.1 ${(chassis_width+wheel_length)/2} ${-wheel_radius}" />
+    <xacro:wheel wheel_name="${rb_wheel_name}" xyz="-0.1 ${-(chassis_width+wheel_length)/2} ${-wheel_radius}" />
     
     <!-- Define Controller -->
     <xacro:if value="$(arg use_ros2_control)">
