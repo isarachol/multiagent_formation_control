@@ -1,6 +1,9 @@
 # Multi Robot Formation Control
 Multi Agent formation control adapted from [this Paper](https://ieeexplore.ieee.org/document/7798527). This is a version adapted from bearing_formation_control (part of ME570 at BU Fall 2024) but adds multi agent capability.
 
+![Diagram](control_simulation_2d/figures/example.png)
+Figure 1: 2D simulation: black arrows is desired bearings, yellow lines connect final positions of all the agents
+
 ## Tutorials
 The tutorials used to create this package are listed below
 - https://youtube.com/playlist?list=PLunhqkrRNRhYAffV8JDiFOatQXuU-NnxT&si=Fj2g6RRPw6FBHq-R

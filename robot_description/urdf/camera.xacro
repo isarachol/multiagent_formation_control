@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    
+    <joint name="$(arg namespace)_camera_joint" type="fixed">
+        <parent link="$(arg namespace)_chassis"/>
+        <child link="$(arg namespace)_camera"/>
+        <origin xyz="${(chassis_length+cam_thickness)/2} 0 ${(chassis_height-cam_height)/2}" rpy="0 0 0"/> <!-- ${(chassis_height+cam_height)/2} -->
+    </joint>
+
+    <link name="$(arg namespace)_camera">
+        <visual>
+            <geometry>
+                <box size="${cam_thickness} ${cam_width} ${cam_height}"/>
+            </geometry>
+            <material name="green"/>    
+        </visual>
+        <visual>
+            <origin xyz="${cam_thickness/2} 0 0" rpy="0  ${-pi/2} 0"/>
+            <geometry>
+                <cylinder radius="${lens_radius}" length="${lens_length}"/>
+            </geometry>
+        </visual>
+    </link>
+
+    <joint name="$(arg namespace)_camera_optical_joint" type="fixed">
+        <parent link="$(arg namespace)_camera"/>
+        <child link="$(arg namespace)_camera_optical"/>
+        <origin xyz="0 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+    </joint>
+
+    <link name="$(arg namespace)_camera_optical"></link>
+
+    <gazebo reference="$(arg namespace)_camera">
+        <material>Gazebo/Green</material>
+
+        <sensor name="$(arg namespace)_camera" type="camera">
+            <pose> 0 0 0 0 0 0 </pose>
+            <visualize>true</visualize>
+            <update_rate>10</update_rate>
+            <camera>
+                <horizontal_fov>1.089</horizontal_fov> <!-- 1.089 in radians -->
+                <image>
+                    <format>R8G8B8</format>
+                    <width>640</width>
+                    <height>480</height>
+                </image>
+                <clip> <!-- range camera can see -->
+                    <near>0.05</near>
+                    <far>8.0</far>
+                </clip>
+            </camera>
+            <plugin name="camera_controller" filename="libgazebo_ros_camera.so">
+                <ros>
+                    <namespace>$(arg namespace)</namespace>
+                </ros>
+                <frame_name>$(arg namespace)_camera_optical</frame_name> <!-- due to different standards in ros and gazebo -->
+            </plugin>
+        </sensor>
+    </gazebo>
+</robot>

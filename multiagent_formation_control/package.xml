@@ -3,21 +3,16 @@
 <package format="3">
   <name>multiagent_formation_control</name>
   <version>0.0.0</version>
-  <description>package for simulating multi-agent formation control using bearing only information in 2D planar space</description>
+  <description>TODO: Package description</description>
   <maintainer email="tand.isara2001@gmail.com">tand</maintainer>
   <license>Apache-2.0</license>
 
-  <exec_depend>rclpy</exec_depend>
-  <exec_depend>turtlesim</exec_depend>
-  <exec_depend>ros2launch</exec_depend>
-  <exec_depend>python3-lxml</exec_depend>
+  <buildtool_depend>ament_cmake</buildtool_depend>
 
-  <test_depend>ament_copyright</test_depend>
-  <test_depend>ament_flake8</test_depend>
-  <test_depend>ament_pep257</test_depend>
-  <test_depend>python3-pytest</test_depend>
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
 
   <export>
-    <build_type>ament_python</build_type>
+    <build_type>ament_cmake</build_type>
   </export>
 </package>
